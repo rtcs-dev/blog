@@ -15,5 +15,12 @@
     "deploy:preview": "pnpm --filter web run deploy:preview",
     "login": "pnpm --filter web login",
     "types": "pnpm --filter web types"
+  },
+  "devDependencies": {
+    "@rtcs-dev/oxlint-plugin": "0.1.0",
+    "@rtcs-dev/tsconfig": "0.1.0",
+    "oxlint": "1.95.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-astro": "0.14.1"
   }
 }
