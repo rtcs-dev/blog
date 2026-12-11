@@ -1,23 +1,26 @@
-import { readFile } from "node:fs/promises"
-import path from "node:path"
-import { fileURLToPath } from "node:url"
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-import satori from "satori"
+import satori from "satori";
 
-import { CoverGradientLayers } from "@/components/cover-gradient-layers"
-import { resolveLogoFilePath } from "@/lib/logos-fs"
-import { getFontUrl, getFontsFromParams } from "@/lib/fonts"
-import { CANVAS, THEMES, type ThemeVariant } from "@/lib/themes"
+import { CoverGradientLayers } from "@/components/cover-gradient-layers";
+import { resolveLogoFilePath } from "@/lib/logos-fs";
+import { getFontUrl, getFontsFromParams, satoriFonts } from "@/lib/fonts";
+import { CANVAS, THEMES, type ThemeVariant } from "@/lib/themes";
 
-const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const appRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 
 async function loadLogoDataUrl(logoId: string): Promise<string> {
-  const filePath = await resolveLogoFilePath(appRoot, logoId)
+  const filePath = await resolveLogoFilePath(appRoot, logoId);
   if (!filePath) {
-    throw new Error(`Unknown logo id: ${logoId}`)
+    throw new Error(`Unknown logo id: ${logoId}`);
   }
-  const buffer = await readFile(filePath)
-  const ext = path.extname(filePath).toLowerCase()
+  const buffer = await readFile(filePath);
+  const ext = path.extname(filePath).toLowerCase();
   const mime =
     ext === ".png"
       ? "image/png"
@@ -25,8 +28,8 @@ async function loadLogoDataUrl(logoId: string): Promise<string> {
         ? "image/svg+xml"
         : ext === ".webp"
           ? "image/webp"
-          : "application/octet-stream"
-  return `data:${mime};base64,${buffer.toString("base64")}`
+          : "application/octet-stream";
+  return `data:${mime};base64,${buffer.toString("base64")}`;
 }
 
 function ServerCover({
@@ -37,14 +40,14 @@ function ServerCover({
   titleSize = 64,
   subtitleSize = 32,
 }: {
-  title: string
-  subtitle: string
-  logoDataUrl: string
-  variant: ThemeVariant
-  titleSize?: number
-  subtitleSize?: number
+  title: string;
+  subtitle: string;
+  logoDataUrl: string;
+  variant: ThemeVariant;
+  titleSize?: number;
+  subtitleSize?: number;
 }) {
-  const theme = THEMES[variant]
+  const theme = THEMES[variant];
 
   return (
     <div
@@ -112,32 +115,32 @@ function ServerCover({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export async function renderCoverSvg(input: {
-  title: string
-  subtitle: string
-  logoId: string
-  variant: ThemeVariant
-  titleSize?: number
-  subtitleSize?: number
+  title: string;
+  subtitle: string;
+  logoId: string;
+  variant: ThemeVariant;
+  titleSize?: number;
+  subtitleSize?: number;
 }): Promise<string> {
   const fonts = getFontsFromParams({
     title: { fontWeight: 700 },
     subtitle: { fontWeight: 400 },
-  })
+  });
   const fontBuffers = await Promise.all(
     fonts.map(async (f) => {
-      const res = await fetch(getFontUrl({ weight: f.weight }))
+      const res = await fetch(getFontUrl({ weight: f.weight }));
       if (!res.ok) {
-        throw new Error(`Failed to fetch font weight ${f.weight}`)
+        throw new Error(`Failed to fetch font weight ${f.weight}`);
       }
-      return res.arrayBuffer()
-    })
-  )
+      return res.arrayBuffer();
+    }),
+  );
 
-  const logoDataUrl = await loadLogoDataUrl(input.logoId)
+  const logoDataUrl = await loadLogoDataUrl(input.logoId);
 
   return satori(
     <ServerCover
@@ -145,18 +148,13 @@ export async function renderCoverSvg(input: {
       subtitle={input.subtitle}
       logoDataUrl={logoDataUrl}
       variant={input.variant}
-      titleSize={input.titleSize}
-      subtitleSize={input.subtitleSize}
+      titleSize={input.titleSize ?? 64}
+      subtitleSize={input.subtitleSize ?? 32}
     />,
     {
       width: CANVAS.width,
       height: CANVAS.height,
-      fonts: fonts.map((f, i) => ({
-        name: f.family,
-        weight: f.weight,
-        data: fontBuffers[i],
-        style: "normal" as const,
-      })),
-    }
-  )
+      fonts: satoriFonts(fonts, fontBuffers),
+    },
+  );
 }

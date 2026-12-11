@@ -13,13 +13,8 @@ const navItems = [
 const navLinkClass =
   "text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:underline focus-visible:outline-none motion-reduce:transition-none";
 
-function NavLink({
-  className,
-  ...props
-}: ComponentProps<"a">) {
-  return (
-    <a className={cn(navLinkClass, className)} {...props} />
-  );
+function NavLink({ className, ...props }: ComponentProps<"a">) {
+  return <a className={cn(navLinkClass, className)} {...props} />;
 }
 
 export function SiteHeader() {

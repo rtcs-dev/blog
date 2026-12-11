@@ -39,6 +39,7 @@ Each item is a folder at `apps/web/registry/<name>/`. The pages discover demos a
 
 - `node` (version 22.22 or newer)
 - `pnpm`
+- `NODE_AUTH_TOKEN` set to a classic GitHub personal access token with `read:packages`, so install can fetch `@rtcs-dev` packages
 
 Clone the repository, install the dependencies from the repo root, and make it yours!
 
@@ -54,6 +55,7 @@ pnpm dev
 1. Create a Cloudflare account if you don't have one
 2. Use Node.js 22.22 or newer
 3. Authenticate with Cloudflare: `pnpm run login`
+4. Set `NODE_AUTH_TOKEN` as a secret build variable on the Workers Builds trigger. The install reads it from `.npmrc`.
 
 ### Deploying
 

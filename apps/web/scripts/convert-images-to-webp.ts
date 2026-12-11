@@ -34,6 +34,7 @@ function updateMdxFrontmatter(content: string): string {
   }
 
   const frontmatter = match[1];
+  if (!frontmatter) return content;
   const restOfContent = content.slice(match[0].length);
 
   // Replace .png with .webp in the frontmatter (this will update imageLight and imageDark paths)

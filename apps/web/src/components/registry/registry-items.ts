@@ -1,7 +1,4 @@
-import {
-  indexByItemName,
-  type RegistryPropRow,
-} from "./registry-modules";
+import { indexByItemName, type RegistryPropRow } from "./registry-modules";
 
 const metaModules = import.meta.glob("../../../registry/*/meta.ts", {
   eager: true,

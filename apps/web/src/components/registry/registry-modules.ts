@@ -12,9 +12,7 @@ export type RegistryDemoProps = {
   variant?: "card" | "page";
 };
 
-export type RegistryDemoComponent = (
-  props: RegistryDemoProps,
-) => ReactNode;
+export type RegistryDemoComponent = (props: RegistryDemoProps) => ReactNode;
 
 export function registryItemName(modulePath: string) {
   return modulePath.match(/\/registry\/([^/]+)\//)?.[1] ?? null;

@@ -7,7 +7,11 @@ interface Props {
   class?: string;
 }
 
-const { lightIcon: LightIcon, darkIcon: DarkIcon, class: className = "" } = Astro.props;
+const {
+  lightIcon: LightIcon,
+  darkIcon: DarkIcon,
+  class: className = "",
+} = Astro.props;
 ---
 
 <LightIcon class={cn("dark:hidden", className)} />
