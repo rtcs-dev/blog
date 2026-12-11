@@ -1,14 +1,14 @@
-import EditorForm from "@/components/editor-form"
-import PreviewRenderer from "@/components/preview-renderer"
-import SaveToBlogButton from "@/components/save-to-blog-button"
+import EditorForm from "@/components/editor-form";
+import PreviewRenderer from "@/components/preview-renderer";
+import SaveToBlogButton from "@/components/save-to-blog-button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { EditorStoreProvider } from "@/providers/editor-store-provider"
+} from "@/components/ui/card";
+import { EditorStoreProvider } from "@/providers/editor-store-provider";
 
 export default function App() {
   return (
@@ -45,5 +45,5 @@ export default function App() {
         </EditorStoreProvider>
       </main>
     </div>
-  )
+  );
 }

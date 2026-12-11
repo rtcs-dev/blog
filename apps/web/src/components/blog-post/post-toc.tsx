@@ -31,16 +31,16 @@ export type PostSeriesLink = {
 export type PostSeriesContext = {
   name: string;
   href: string;
-  icon?: SeriesIcon;
+  icon?: SeriesIcon | undefined;
   position: number;
   total: number;
-  previous?: PostSeriesLink;
-  next?: PostSeriesLink;
+  previous?: PostSeriesLink | undefined;
+  next?: PostSeriesLink | undefined;
 };
 
 type PostTocProps = {
   headings: TocHeading[];
-  series?: PostSeriesContext;
+  series?: PostSeriesContext | undefined;
 };
 
 const TOC_DEPTHS = new Set([2, 3]);
@@ -55,7 +55,8 @@ function scrollToId(id: string) {
 
   const header = document.querySelector("header");
   const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
-  const top = el.getBoundingClientRect().top + window.scrollY - headerBottom - 16;
+  const top =
+    el.getBoundingClientRect().top + window.scrollY - headerBottom - 16;
 
   window.scrollTo({
     top: Math.max(0, top),
@@ -103,16 +104,15 @@ function useActiveHeading(ids: string[]) {
           const topMost = [...visible.values()].sort(
             (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
           )[0];
-          setActiveId(topMost.target.id);
+          if (topMost) setActiveId(topMost.target.id);
           return;
         }
 
         const above = elements.filter(
           (el) => el.getBoundingClientRect().top < 120,
         );
-        if (above.length > 0) {
-          setActiveId(above[above.length - 1].id);
-        }
+        const current = above[above.length - 1];
+        if (current) setActiveId(current.id);
       },
       {
         rootMargin: "-80px 0px -55% 0px",
@@ -339,11 +339,7 @@ export function PostToc({ headings, series }: PostTocProps) {
               </nav>
             </div>
           ) : null}
-          <ScrollTopButton
-            enabled={scrolled}
-            labeled
-            className="self-start"
-          />
+          <ScrollTopButton enabled={scrolled} labeled className="self-start" />
         </div>
       </aside>
 

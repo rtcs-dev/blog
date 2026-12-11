@@ -39,7 +39,11 @@ export function RegistryIndex({
 
   return (
     <div className="flex flex-col gap-6">
-      <div role="radiogroup" aria-label="Filter registry" className="flex flex-wrap gap-2">
+      <div
+        role="radiogroup"
+        aria-label="Filter registry"
+        className="flex flex-wrap gap-2"
+      >
         {filters.map((item) => {
           const selected = filter === item.id;
           return (
@@ -71,8 +75,13 @@ export function RegistryIndex({
                 }
                 event.preventDefault();
                 const button = buttons[next];
-                const value = button?.dataset.filter;
-                if (value !== "all" && value !== "blocks" && value !== "utilities") {
+                if (!button) return;
+                const value = button.dataset.filter;
+                if (
+                  value !== "all" &&
+                  value !== "blocks" &&
+                  value !== "utilities"
+                ) {
                   return;
                 }
                 setFilter(value);

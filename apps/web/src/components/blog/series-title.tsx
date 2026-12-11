@@ -11,7 +11,7 @@ const seriesMarks = {
 
 type Props = {
   name: string;
-  icon?: SeriesIcon;
+  icon?: SeriesIcon | undefined;
 };
 
 export function SeriesTitle({ name, icon }: Props) {
