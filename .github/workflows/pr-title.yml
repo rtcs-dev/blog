@@ -1,0 +1,12 @@
+name: pr-title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    uses: rtcs-dev/cortex/.github/workflows/pr-title.yml@main
