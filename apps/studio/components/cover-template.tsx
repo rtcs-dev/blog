@@ -1,15 +1,15 @@
-import { CoverGradientLayers } from "@/components/cover-gradient-layers"
-import { absoluteUrl } from "@/lib/url"
-import { CANVAS, THEMES, type ThemeVariant } from "@/lib/themes"
+import { CoverGradientLayers } from "@/components/cover-gradient-layers";
+import { absoluteUrl } from "@/lib/url";
+import { CANVAS, THEMES, type ThemeVariant } from "@/lib/themes";
 
 export type CoverRenderInput = {
-  title: string
-  subtitle: string
-  logoPath: string
-  variant: ThemeVariant
-  titleSize?: number
-  subtitleSize?: number
-}
+  title: string;
+  subtitle: string;
+  logoPath: string;
+  variant: ThemeVariant;
+  titleSize?: number;
+  subtitleSize?: number;
+};
 
 export function CoverTemplate({
   title,
@@ -19,8 +19,8 @@ export function CoverTemplate({
   titleSize = 64,
   subtitleSize = 32,
 }: CoverRenderInput) {
-  const theme = THEMES[variant]
-  const logoUrl = absoluteUrl(logoPath)
+  const theme = THEMES[variant];
+  const logoUrl = absoluteUrl(logoPath);
 
   return (
     <div
@@ -90,5 +90,5 @@ export function CoverTemplate({
         </div>
       </div>
     </div>
-  )
+  );
 }

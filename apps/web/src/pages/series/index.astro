@@ -31,32 +31,32 @@ function partsLabel(count: number) {
           const headingId = `series-${seriesSlug(entry.name)}`;
           return (
             <section aria-labelledby={headingId}>
-                <div class="blog-series-head">
-                  <div class="blog-row">
-                    <div class="hidden md:block" aria-hidden="true"></div>
-                    <div class="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h2 id={headingId} class="blog-series-name">
-                        <SeriesTitle name={entry.name} icon={entry.icon} />
-                      </h2>
-                      <p class="blog-count">{partsLabel(entry.posts.length)}</p>
-                    </div>
+              <div class="blog-series-head">
+                <div class="blog-row">
+                  <div class="hidden md:block" aria-hidden="true" />
+                  <div class="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h2 id={headingId} class="blog-series-name">
+                      <SeriesTitle name={entry.name} icon={entry.icon} />
+                    </h2>
+                    <p class="blog-count">{partsLabel(entry.posts.length)}</p>
                   </div>
                 </div>
-                <ol class="blog-series-list">
-                  {entry.posts.map((post) => {
-                    const postHeadingId = `${headingId}-${post.id}`;
-                    return (
-                      <li>
-                        <BlogPostRow
-                          post={post}
-                          heading="h3"
-                          headingId={postHeadingId}
-                          variant="series"
-                        />
-                      </li>
-                    );
-                  })}
-                </ol>
+              </div>
+              <ol class="blog-series-list">
+                {entry.posts.map((post) => {
+                  const postHeadingId = `${headingId}-${post.id}`;
+                  return (
+                    <li>
+                      <BlogPostRow
+                        post={post}
+                        heading="h3"
+                        headingId={postHeadingId}
+                        variant="series"
+                      />
+                    </li>
+                  );
+                })}
+              </ol>
             </section>
           );
         })

@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { mergeProps } from "@base-ui/react/merge-props"
-import { useRender } from "@base-ui/react/use-render"
-import { motion } from "motion/react"
-import { IconPlaceholder } from "@/components/icon-placeholder"
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import { motion } from "motion/react";
+import { IconPlaceholder } from "@/components/icon-placeholder";
 import {
   createContext,
   useCallback,
@@ -16,26 +16,26 @@ import {
   type CSSProperties,
   type ReactNode,
   type RefObject,
-} from "react"
-import { cn } from "@/lib/utils"
-import { useScrollShrink } from "@/hooks/use-scroll-shrink"
+} from "react";
+import { cn } from "@/lib/utils";
+import { useScrollShrink } from "@/hooks/use-scroll-shrink";
 
 type NavContextValue = {
-  open: boolean
-  setOpen: (open: boolean) => void
-  menuId: string
-  menuButtonRef: RefObject<HTMLButtonElement | null>
-  scrolled: boolean
-}
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  menuId: string;
+  menuButtonRef: RefObject<HTMLButtonElement | null>;
+  scrolled: boolean;
+};
 
-const NavContext = createContext<NavContextValue | null>(null)
+const NavContext = createContext<NavContextValue | null>(null);
 
 function useNav() {
-  const context = useContext(NavContext)
+  const context = useContext(NavContext);
   if (!context) {
-    throw new Error("useNav must be used within Nav.")
+    throw new Error("useNav must be used within Nav.");
   }
-  return context
+  return context;
 }
 
 function Nav({
@@ -47,38 +47,38 @@ function Nav({
   children,
   ...props
 }: ComponentProps<"header"> & {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  children?: ReactNode
+  defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  children?: ReactNode;
 }) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
-  const open = openProp ?? uncontrolledOpen
-  const rootRef = useRef<HTMLElement>(null)
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const menuId = useId()
-  const scrolled = useScrollShrink(rootRef)
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
+  const open = openProp ?? uncontrolledOpen;
+  const rootRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+  const scrolled = useScrollShrink(rootRef);
 
   const setOpen = useCallback(
     (next: boolean) => {
-      if (openProp === undefined) setUncontrolledOpen(next)
-      onOpenChange?.(next)
+      if (openProp === undefined) setUncontrolledOpen(next);
+      onOpenChange?.(next);
     },
     [openProp, onOpenChange],
-  )
+  );
 
   useEffect(() => {
-    if (!open) return
+    if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return
-      setOpen(false)
-      menuButtonRef.current?.focus()
-    }
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus();
+    };
 
-    document.addEventListener("keydown", onKeyDown)
-    return () => document.removeEventListener("keydown", onKeyDown)
-  }, [open, setOpen])
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, setOpen]);
 
   return (
     <NavContext.Provider
@@ -117,7 +117,7 @@ function Nav({
         </nav>
       </header>
     </NavContext.Provider>
-  )
+  );
 }
 
 function NavBrand({
@@ -138,7 +138,7 @@ function NavBrand({
       } as ComponentProps<"a">,
       props,
     ),
-  })
+  });
 }
 
 function NavTitle({ className, ...props }: ComponentProps<"span">) {
@@ -151,7 +151,7 @@ function NavTitle({ className, ...props }: ComponentProps<"span">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
 function NavSubtitle({ className, ...props }: ComponentProps<"span">) {
@@ -164,11 +164,11 @@ function NavSubtitle({ className, ...props }: ComponentProps<"span">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
 function NavMenu({ className, onClick, ...props }: ComponentProps<"button">) {
-  const { open, setOpen, menuId, menuButtonRef } = useNav()
+  const { open, setOpen, menuId, menuButtonRef } = useNav();
 
   return (
     <button
@@ -184,8 +184,8 @@ function NavMenu({ className, onClick, ...props }: ComponentProps<"button">) {
         className,
       )}
       onClick={(event) => {
-        onClick?.(event)
-        setOpen(!open)
+        onClick?.(event);
+        setOpen(!open);
       }}
     >
       <span
@@ -223,11 +223,11 @@ function NavMenu({ className, onClick, ...props }: ComponentProps<"button">) {
         />
       </span>
     </button>
-  )
+  );
 }
 
 function NavLinks({ className, children, ...props }: ComponentProps<"ul">) {
-  const { open, menuId } = useNav()
+  const { open, menuId } = useNav();
 
   return (
     <>
@@ -259,7 +259,7 @@ function NavLinks({ className, children, ...props }: ComponentProps<"ul">) {
         </ul>
       </div>
     </>
-  )
+  );
 }
 
 function NavLink({
@@ -267,7 +267,7 @@ function NavLink({
   render,
   ...props
 }: useRender.ComponentProps<"a"> & ComponentProps<"a">) {
-  const { setOpen } = useNav()
+  const { setOpen } = useNav();
 
   return (
     <li data-slot="nav-item">
@@ -282,18 +282,18 @@ function NavLink({
               className,
             ),
             onClick: () => {
-              setOpen(false)
+              setOpen(false);
             },
           } as ComponentProps<"a">,
           props,
         ),
       })}
     </li>
-  )
+  );
 }
 
 function NavActions({ className, ...props }: ComponentProps<"div">) {
-  const { open } = useNav()
+  const { open } = useNav();
 
   return (
     <div
@@ -305,7 +305,7 @@ function NavActions({ className, ...props }: ComponentProps<"div">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
 export {
@@ -318,4 +318,4 @@ export {
   NavSubtitle,
   NavTitle,
   useNav,
-}
+};

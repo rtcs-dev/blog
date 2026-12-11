@@ -3,20 +3,20 @@ import {
   XIcon,
   type LucideIcon,
   type LucideProps,
-} from "lucide-react"
+} from "lucide-react";
 
 const lucideIcons: Record<string, LucideIcon> = {
   MenuIcon,
   XIcon,
-}
+};
 
 type IconPlaceholderProps = LucideProps & {
-  lucide: string
-  tabler: string
-  hugeicons: string
-  phosphor: string
-  remixicon: string
-}
+  lucide: string;
+  tabler: string;
+  hugeicons: string;
+  phosphor: string;
+  remixicon: string;
+};
 
 export function IconPlaceholder({
   lucide,
@@ -26,7 +26,7 @@ export function IconPlaceholder({
   remixicon: _remixicon,
   ...props
 }: IconPlaceholderProps) {
-  const Icon = lucideIcons[lucide]
-  if (!Icon) return null
-  return <Icon {...props} />
+  const Icon = lucideIcons[lucide];
+  if (!Icon) return null;
+  return <Icon {...props} />;
 }

@@ -50,9 +50,11 @@
   --color-blog-title-accent: var(--blog-title-gradient-accent);
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
-    Monaco, Consolas, monospace;
+  --font-heading:
+    "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
 
   --list-style-type-square: square;
 }
@@ -209,11 +211,7 @@
   }
 
   .site-header-surface {
-    background-color: color-mix(
-      in oklab,
-      var(--background) 20%,
-      transparent
-    );
+    background-color: color-mix(in oklab, var(--background) 20%, transparent);
   }
 
   .site-header-menu {
