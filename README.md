@@ -39,6 +39,7 @@ Each item is a folder at `apps/web/registry/<name>/`. The pages discover demos a
 
 - `node` (version 22.22 or newer)
 - `pnpm`
+- `NODE_AUTH_TOKEN` set to a classic GitHub personal access token with `read:packages`, so install can fetch `@rtcs-dev` packages
 
 Clone the repository, install the dependencies from the repo root, and make it yours!
 
