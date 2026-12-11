@@ -14,7 +14,12 @@
     "deploy": "pnpm --filter web run deploy",
     "deploy:preview": "pnpm --filter web run deploy:preview",
     "login": "pnpm --filter web login",
-    "types": "pnpm --filter web types"
+    "types": "pnpm --filter web types",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "oxlint",
+    "check-types": "pnpm --filter web typecheck && pnpm --filter studio typecheck",
+    "typecheck": "pnpm run check-types"
   },
   "devDependencies": {
     "@rtcs-dev/oxlint-plugin": "0.1.0",
