@@ -5,8 +5,8 @@ export type SeriesPostInput = {
   id: string;
   data: {
     title: string;
-    series?: PostSeries;
-    status?: "draft" | "stable";
+    series?: PostSeries | undefined;
+    status?: "draft" | "stable" | undefined;
   };
 };
 
@@ -18,8 +18,8 @@ export type SeriesMember = {
 
 export type SeriesNeighbors = {
   position: number;
-  previous?: SeriesMember;
-  next?: SeriesMember;
+  previous?: SeriesMember | undefined;
+  next?: SeriesMember | undefined;
 };
 
 export type BlogIndexPost = {
@@ -28,14 +28,14 @@ export type BlogIndexPost = {
     title: string;
     description: string;
     date: Date;
-    status?: "draft" | "stable";
-    series?: PostSeries;
+    status?: "draft" | "stable" | undefined;
+    series?: PostSeries | undefined;
   };
 };
 
 export type BlogIndexSeries = {
   name: string;
-  icon?: SeriesIcon;
+  icon?: SeriesIcon | undefined;
   posts: BlogIndexPost[];
 };
 
@@ -102,7 +102,7 @@ export function seriesHref(name: string): string {
 }
 
 function seriesIconFromPosts(
-  posts: readonly { data: { series?: PostSeries } }[],
+  posts: readonly { data: { series?: PostSeries | undefined } }[],
 ): SeriesIcon | undefined {
   for (const post of posts) {
     const icon = post.data.series?.icon;
@@ -112,7 +112,7 @@ function seriesIconFromPosts(
 }
 
 export function seriesSlidePosts<
-  T extends { data: { series?: { order: number } } },
+  T extends { data: { series?: { order: number } | undefined } },
 >(posts: readonly T[]): T[] {
   const sorted = [...posts].sort(
     (a, b) => (b.data.series?.order ?? 0) - (a.data.series?.order ?? 0),
@@ -178,9 +178,7 @@ export function buildBlogIndex(
   const latest = (group: BlogIndexSeries) =>
     Math.max(...group.posts.map((post) => post.data.date.getTime()));
 
-  series.sort(
-    (a, b) => latest(b) - latest(a) || a.name.localeCompare(b.name),
-  );
+  series.sort((a, b) => latest(b) - latest(a) || a.name.localeCompare(b.name));
 
   standalone.sort(
     (a, b) =>

@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": [
+    "./node_modules/@rtcs-dev/oxlint-plugin/base.json",
+    "./node_modules/@rtcs-dev/oxlint-plugin/react.json"
+  ]
+}

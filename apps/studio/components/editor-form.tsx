@@ -1,66 +1,66 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { LOGO_UPLOAD_ACCEPT, type LogoEntry } from "@/lib/logos"
-import { useEditorStore } from "@/providers/editor-store-provider"
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { LOGO_UPLOAD_ACCEPT, type LogoEntry } from "@/lib/logos";
+import { useEditorStore } from "@/providers/editor-store-provider";
 
 async function fetchLogos(): Promise<LogoEntry[]> {
-  const res = await fetch("/api/logos")
+  const res = await fetch("/api/logos");
   const data = (await res.json()) as {
-    ok?: boolean
-    logos?: LogoEntry[]
-    error?: string
-  }
+    ok?: boolean;
+    logos?: LogoEntry[];
+    error?: string;
+  };
   if (!res.ok || !data.ok || !data.logos) {
-    throw new Error(data.error ?? "Failed to load logos")
+    throw new Error(data.error ?? "Failed to load logos");
   }
-  return data.logos
+  return data.logos;
 }
 
 export default function EditorForm() {
-  const title = useEditorStore((s) => s.title)
-  const subtitle = useEditorStore((s) => s.subtitle)
-  const logoId = useEditorStore((s) => s.logoId)
-  const logos = useEditorStore((s) => s.logos)
-  const filename = useEditorStore((s) => s.filename)
-  const previewVariant = useEditorStore((s) => s.previewVariant)
-  const setTitle = useEditorStore((s) => s.setTitle)
-  const setSubtitle = useEditorStore((s) => s.setSubtitle)
-  const setLogoId = useEditorStore((s) => s.setLogoId)
-  const setLogos = useEditorStore((s) => s.setLogos)
-  const setFilename = useEditorStore((s) => s.setFilename)
-  const setPreviewVariant = useEditorStore((s) => s.setPreviewVariant)
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [uploadError, setUploadError] = useState<string | null>(null)
-  const [loadingLogos, setLoadingLogos] = useState(true)
+  const title = useEditorStore((s) => s.title);
+  const subtitle = useEditorStore((s) => s.subtitle);
+  const logoId = useEditorStore((s) => s.logoId);
+  const logos = useEditorStore((s) => s.logos);
+  const filename = useEditorStore((s) => s.filename);
+  const previewVariant = useEditorStore((s) => s.previewVariant);
+  const setTitle = useEditorStore((s) => s.setTitle);
+  const setSubtitle = useEditorStore((s) => s.setSubtitle);
+  const setLogoId = useEditorStore((s) => s.setLogoId);
+  const setLogos = useEditorStore((s) => s.setLogos);
+  const setFilename = useEditorStore((s) => s.setFilename);
+  const setPreviewVariant = useEditorStore((s) => s.setPreviewVariant);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [loadingLogos, setLoadingLogos] = useState(true);
 
   useEffect(() => {
-    let cancelled = false
+    let cancelled = false;
     void (async () => {
       try {
-        const next = await fetchLogos()
-        if (!cancelled) setLogos(next)
+        const next = await fetchLogos();
+        if (!cancelled) setLogos(next);
       } catch (error) {
         if (!cancelled) {
           setUploadError(
-            error instanceof Error ? error.message : "Failed to load logos"
-          )
+            error instanceof Error ? error.message : "Failed to load logos",
+          );
         }
       } finally {
-        if (!cancelled) setLoadingLogos(false)
+        if (!cancelled) setLoadingLogos(false);
       }
-    })()
+    })();
     return () => {
-      cancelled = true
-    }
-  }, [setLogos])
+      cancelled = true;
+    };
+  }, [setLogos]);
 
   async function onLogoUpload(file: File | undefined) {
-    if (!file) return
-    setUploadError(null)
+    if (!file) return;
+    setUploadError(null);
     try {
       const res = await fetch("/api/logos", {
         method: "POST",
@@ -69,24 +69,24 @@ export default function EditorForm() {
           "X-Filename": file.name,
         },
         body: await file.arrayBuffer(),
-      })
+      });
       const data = (await res.json()) as {
-        ok?: boolean
-        error?: string
-        logo?: LogoEntry
-        logos?: LogoEntry[]
-      }
+        ok?: boolean;
+        error?: string;
+        logo?: LogoEntry;
+        logos?: LogoEntry[];
+      };
       if (!res.ok || !data.ok || !data.logos || !data.logo) {
-        throw new Error(data.error ?? "Failed to upload logo")
+        throw new Error(data.error ?? "Failed to upload logo");
       }
-      setLogos(data.logos)
-      setLogoId(data.logo.id)
+      setLogos(data.logos);
+      setLogoId(data.logo.id);
     } catch (error) {
       setUploadError(
-        error instanceof Error ? error.message : "Failed to upload logo"
-      )
+        error instanceof Error ? error.message : "Failed to upload logo",
+      );
     } finally {
-      if (fileInputRef.current) fileInputRef.current.value = ""
+      if (fileInputRef.current) fileInputRef.current.value = "";
     }
   }
 
@@ -205,5 +205,5 @@ export default function EditorForm() {
         </RadioGroup>
       </div>
     </div>
-  )
+  );
 }

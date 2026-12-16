@@ -1,14 +1,14 @@
-import { THEMES, type ThemeVariant } from "@/lib/themes"
+import { THEMES, type ThemeVariant } from "@/lib/themes";
 
 /**
  * Homepage page-backdrop glows (`background.astro`), as Satori-friendly layers.
  * One div per gradient (Satori is unreliable with comma-joined backgrounds).
  */
 export function CoverGradientLayers({ variant }: { variant: ThemeVariant }) {
-  const { gradients } = THEMES[variant]
+  const { gradients } = THEMES[variant];
 
   if (gradients.length === 0) {
-    return null
+    return null;
   }
 
   return (
@@ -37,5 +37,5 @@ export function CoverGradientLayers({ variant }: { variant: ThemeVariant }) {
         />
       ))}
     </div>
-  )
+  );
 }

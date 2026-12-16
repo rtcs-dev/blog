@@ -1,16 +1,16 @@
-export type ThemeVariant = "light" | "dark"
+export type ThemeVariant = "light" | "dark";
 
 /**
  * Cover themes matched to the blog homepage page backdrop
  * (`apps/web/src/components/layout/background.astro` + `--background`).
  */
 export type CoverTheme = {
-  background: string
-  title: string
-  subtitle: string
+  background: string;
+  title: string;
+  subtitle: string;
   /** Stacked radial gradients matching background.astro (Satori-friendly layers). */
-  gradients: string[]
-}
+  gradients: string[];
+};
 
 export const THEMES: Record<ThemeVariant, CoverTheme> = {
   light: {
@@ -33,9 +33,9 @@ export const THEMES: Record<ThemeVariant, CoverTheme> = {
       "radial-gradient(ellipse 80% 80% at 50% -20%, rgba(120,119,198,0.3), rgba(255,255,255,0))",
     ],
   },
-}
+};
 
 export const CANVAS = {
   width: 1200,
   height: 630,
-} as const
+} as const;

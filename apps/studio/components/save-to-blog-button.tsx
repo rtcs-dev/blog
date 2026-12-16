@@ -1,35 +1,35 @@
-import { useState } from "react"
+import { useState } from "react";
 
-import { Button } from "@/components/ui/button"
-import { coverParamsSchema } from "@/lib/schema"
-import { useEditorStore } from "@/providers/editor-store-provider"
+import { Button } from "@/components/ui/button";
+import { coverParamsSchema } from "@/lib/schema";
+import { useEditorStore } from "@/providers/editor-store-provider";
 
 export default function SaveToBlogButton() {
-  const title = useEditorStore((s) => s.title)
-  const subtitle = useEditorStore((s) => s.subtitle)
-  const logoId = useEditorStore((s) => s.logoId)
-  const filename = useEditorStore((s) => s.filename)
-  const titleSize = useEditorStore((s) => s.titleSize)
-  const subtitleSize = useEditorStore((s) => s.subtitleSize)
+  const title = useEditorStore((s) => s.title);
+  const subtitle = useEditorStore((s) => s.subtitle);
+  const logoId = useEditorStore((s) => s.logoId);
+  const filename = useEditorStore((s) => s.filename);
+  const titleSize = useEditorStore((s) => s.titleSize);
+  const subtitleSize = useEditorStore((s) => s.subtitleSize);
 
-  const [status, setStatus] = useState<string | null>(null)
-  const [saving, setSaving] = useState(false)
+  const [status, setStatus] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   async function onSave() {
-    setStatus(null)
+    setStatus(null);
     const parsed = coverParamsSchema.safeParse({
       title,
       subtitle,
       logoId,
       filename,
-    })
+    });
     if (!parsed.success) {
-      setStatus(parsed.error.issues[0]?.message ?? "Invalid input")
-      return
+      setStatus(parsed.error.issues[0]?.message ?? "Invalid input");
+      return;
     }
 
     try {
-      setSaving(true)
+      setSaving(true);
       const res = await fetch("/api/save", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -38,21 +38,21 @@ export default function SaveToBlogButton() {
           titleSize,
           subtitleSize,
         }),
-      })
+      });
       const data = (await res.json()) as {
-        ok?: boolean
-        error?: string
-        files?: string[]
-      }
+        ok?: boolean;
+        error?: string;
+        files?: string[];
+      };
       if (!res.ok || !data.ok) {
-        setStatus(data.error ?? "Save failed")
-        return
+        setStatus(data.error ?? "Save failed");
+        return;
       }
-      setStatus(`Saved: ${data.files?.join(", ")}`)
+      setStatus(`Saved: ${data.files?.join(", ")}`);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Save failed")
+      setStatus(error instanceof Error ? error.message : "Save failed");
     } finally {
-      setSaving(false)
+      setSaving(false);
     }
   }
 
@@ -65,5 +65,5 @@ export default function SaveToBlogButton() {
         <p className="text-sm text-muted-foreground break-all">{status}</p>
       ) : null}
     </div>
-  )
+  );
 }

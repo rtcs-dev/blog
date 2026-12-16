@@ -91,7 +91,11 @@ const files = item.data.files.map((file) => {
       <div class="flex flex-col gap-6">
         {
           files.map((file) => (
-            <Code code={file.content || ""} lang={file.lang} title={file.fileName} />
+            <Code
+              code={file.content || ""}
+              lang={file.lang}
+              title={file.fileName}
+            />
           ))
         }
       </div>

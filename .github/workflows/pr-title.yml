@@ -1,0 +1,28 @@
+name: pr-title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: pr-title / pr-title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          node -e '
+            const max = 72;
+            const types = ["feat","fix","chore","docs","refactor","test","perf","ci","build","style","revert"];
+            const pattern = new RegExp(`^(?:${types.join("|")})(?:\\([a-z0-9]+(?:[-/][a-z0-9]+)*\\))?!?: [^\\s].*$`);
+            const title = process.env.PR_TITLE ?? "";
+            if (title.trim() === "") { console.error("PR title is empty"); process.exit(1); }
+            if (title !== title.trim()) { console.error("PR title has surrounding space"); process.exit(1); }
+            if (title.length > max) { console.error(`PR title is ${title.length} characters. The maximum is ${max}`); process.exit(1); }
+            if (!pattern.test(title)) { console.error(`PR title must be "type(scope)!: subject". Scope and ! are optional. Types: ${types.join(", ")}`); process.exit(1); }
+          '

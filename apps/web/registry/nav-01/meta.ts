@@ -13,7 +13,8 @@ export const props: RegistryPropRow[] = [
     name: "open",
     type: "boolean",
     defaultValue: "—",
-    description: "Controls the mobile menu. Leave it unset to let the bar manage itself.",
+    description:
+      "Controls the mobile menu. Leave it unset to let the bar manage itself.",
   },
   {
     component: "Nav",

@@ -1,17 +1,16 @@
 {
-  "extends": "astro/tsconfigs/strict",
+  "extends": ["astro/tsconfigs/strict", "@rtcs-dev/tsconfig/react.json"],
+  "compilerOptions": {
+    "jsxImportSource": "react",
+    "paths": {
+      "@/hooks/use-scroll-shrink": ["./registry/nav-01/use-scroll-shrink.ts"],
+      "@/*": ["./src/*"]
+    }
+  },
   "include": [
     ".astro/types.d.ts",
     ".cloudflare/types",
     "cloudflare.config.ts",
     "**/*"
-  ],
-  "compilerOptions": {
-    "paths": {
-      "@/hooks/use-scroll-shrink": ["./registry/nav-01/use-scroll-shrink.ts"],
-      "@/*": ["./src/*"]
-    },
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
-  }
+  ]
 }

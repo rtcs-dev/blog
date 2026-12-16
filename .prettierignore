@@ -1,0 +1,11 @@
+**/*.mdx
+.agents
+.cursor
+.vendor
+node_modules
+dist
+.astro
+.cloudflare
+coverage
+pnpm-lock.yaml
+apps/web/public

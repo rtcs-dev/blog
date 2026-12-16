@@ -1,40 +1,40 @@
-import { useEffect } from "react"
-import satori from "satori"
+import { useEffect } from "react";
+import satori from "satori";
 
-import { CoverTemplate } from "@/components/cover-template"
-import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { getFontUrl, getFontsFromParams } from "@/lib/fonts"
-import { CANVAS } from "@/lib/themes"
-import { useEditorStore } from "@/providers/editor-store-provider"
+import { CoverTemplate } from "@/components/cover-template";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { getFontUrl, getFontsFromParams, satoriFonts } from "@/lib/fonts";
+import { CANVAS } from "@/lib/themes";
+import { useEditorStore } from "@/providers/editor-store-provider";
 
 export default function PreviewRenderer() {
-  const title = useEditorStore((s) => s.title)
-  const subtitle = useEditorStore((s) => s.subtitle)
-  const logoId = useEditorStore((s) => s.logoId)
-  const logos = useEditorStore((s) => s.logos)
-  const previewVariant = useEditorStore((s) => s.previewVariant)
-  const titleSize = useEditorStore((s) => s.titleSize)
-  const subtitleSize = useEditorStore((s) => s.subtitleSize)
-  const previewSvg = useEditorStore((s) => s.previewSvg)
-  const updatePreviewSvg = useEditorStore((s) => s.updatePreviewSvg)
+  const title = useEditorStore((s) => s.title);
+  const subtitle = useEditorStore((s) => s.subtitle);
+  const logoId = useEditorStore((s) => s.logoId);
+  const logos = useEditorStore((s) => s.logos);
+  const previewVariant = useEditorStore((s) => s.previewVariant);
+  const titleSize = useEditorStore((s) => s.titleSize);
+  const subtitleSize = useEditorStore((s) => s.subtitleSize);
+  const previewSvg = useEditorStore((s) => s.previewSvg);
+  const updatePreviewSvg = useEditorStore((s) => s.updatePreviewSvg);
 
   const logoPath =
-    logos.find((logo) => logo.id === logoId)?.path ?? "/logos/nestjs.svg"
+    logos.find((logo) => logo.id === logoId)?.path ?? "/logos/nestjs.svg";
 
   useEffect(() => {
-    let cancelled = false
+    let cancelled = false;
 
     async function renderSvg() {
       const fonts = getFontsFromParams({
         title: { fontWeight: 700 },
         subtitle: { fontWeight: 400 },
-      })
+      });
       const fontBuffers = await Promise.all(
         fonts.map(async (f) => {
-          const res = await fetch(getFontUrl({ weight: f.weight }))
-          return res.arrayBuffer()
-        })
-      )
+          const res = await fetch(getFontUrl({ weight: f.weight }));
+          return res.arrayBuffer();
+        }),
+      );
 
       const svg = await satori(
         <CoverTemplate
@@ -48,24 +48,19 @@ export default function PreviewRenderer() {
         {
           width: CANVAS.width,
           height: CANVAS.height,
-          fonts: fonts.map((f, i) => ({
-            name: f.family,
-            weight: f.weight,
-            data: fontBuffers[i],
-            style: "normal" as const,
-          })),
-        }
-      )
+          fonts: satoriFonts(fonts, fontBuffers),
+        },
+      );
 
       if (!cancelled) {
-        updatePreviewSvg(svg)
+        updatePreviewSvg(svg);
       }
     }
 
-    void renderSvg()
+    void renderSvg();
     return () => {
-      cancelled = true
-    }
+      cancelled = true;
+    };
   }, [
     title,
     subtitle,
@@ -74,7 +69,7 @@ export default function PreviewRenderer() {
     titleSize,
     subtitleSize,
     updatePreviewSvg,
-  ])
+  ]);
 
   return (
     <AspectRatio ratio={16 / 9}>
@@ -90,5 +85,5 @@ export default function PreviewRenderer() {
         }
       />
     </AspectRatio>
-  )
+  );
 }

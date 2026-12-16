@@ -35,24 +35,26 @@ function partsLabel(count: number) {
       <h1 class="blog-page-title">
         <SeriesTitle name={name} icon={icon} />
       </h1>
-      <p class="mt-3 mb-0 text-base text-muted-foreground">{partsLabel(posts.length)}</p>
+      <p class="mt-3 mb-0 text-base text-muted-foreground">
+        {partsLabel(posts.length)}
+      </p>
     </header>
     <ol class="blog-series-list">
-        {
-          posts.map((post) => {
-            const headingId = `series-page-${post.id}`;
-            return (
-              <li>
-                <BlogPostRow
-                  post={post}
-                  heading="h2"
-                  headingId={headingId}
-                  variant="series"
-                />
-              </li>
-            );
-          })
-        }
+      {
+        posts.map((post) => {
+          const headingId = `series-page-${post.id}`;
+          return (
+            <li>
+              <BlogPostRow
+                post={post}
+                heading="h2"
+                headingId={headingId}
+                variant="series"
+              />
+            </li>
+          );
+        })
+      }
     </ol>
   </div>
 </DefaultLayout>

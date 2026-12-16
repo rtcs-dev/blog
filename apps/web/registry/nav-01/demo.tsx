@@ -66,10 +66,7 @@ export function RegistryDemo({ variant = "page" }: RegistryDemoProps) {
         </div>
       </div>
       <Nav>
-        <NavBrand
-          href="#overview"
-          onClick={(event) => event.preventDefault()}
-        >
+        <NavBrand href="#overview" onClick={(event) => event.preventDefault()}>
           <img
             src="/assets/logo/orange-1200x1200.svg"
             alt=""
