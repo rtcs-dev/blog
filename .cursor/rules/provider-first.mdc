@@ -1,0 +1,8 @@
+---
+description: Use the provider, library, or standard practice before a new layer. Tests use real implementations. File names are kebab-case.
+alwaysApply: true
+---
+
+Use the provider, library, or standard practice first. Each addition needs a one-line reason that exists today. Keep seams that have two real implementations.
+
+Tests use real implementations: Testcontainers Postgres, real Better Auth, and MSW with `onUnhandledRequest: "error"` for outside HTTP. File names are kebab-case (`order.service.ts`, `customer-x.service.ts`).

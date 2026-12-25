@@ -1,3 +1,9 @@
+## RTCS factory
+
+Use the provider, library, or standard practice first. See `.cursor/rules/provider-first.mdc`.
+
+Design and diffs follow `codebase-design`.
+
 # Registry items
 
 A registry item is one folder, `apps/web/registry/<name>/`.
