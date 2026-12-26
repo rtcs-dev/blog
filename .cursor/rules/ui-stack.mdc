@@ -8,4 +8,4 @@ Build UI with shadcn `base-nova` on `@base-ui/react`, Tailwind v4, and Lucide ic
 
 Internal apps use the shared design system. External products keep the design system in their own repo.
 
-In a private repo, UI and motion follow the Emil Kowalski skills in `cortex` `.cursor/skills/`. The variant picker is `ui-variants`.
+In a private repo, UI and motion follow the Emil Kowalski skills in `cortex` `.cursor/skills/`. The variant picker is `ui-variants`. Those skills, and the product's own motion tokens, win over `verify-polish` when they conflict.
