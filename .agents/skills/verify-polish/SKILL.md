@@ -1,11 +1,11 @@
 ---
 name: verify-polish
-description: Polish step in the verify phase, before ship. Use when a change has UI and the next step is the pull request. Run break-ui, fix-layout-shift, mobile-native, review-animations, and emil-design-eng in that order. Enforce the adversarial UI stress-test before any UI work is verified.
+description: Polish step in the verify phase, before ship. Use when a change has UI and the next step is the pull request. Run break-ui, fix-layout-shift, mobile-native, review-animations, and emil-design-eng in that order. Enforce the adversarial UI stress-test and the visual inspection gate before any UI work, mockup, or screenshot is delivered.
 ---
 
 # Polish
 
-Run this after `verify-module-fsm` and before `ship-pr-evidence`. Skip it when the change has no UI. Say that in the pull request.
+Run this after `verify-module-fsm` and before `ship-pr-evidence`. Skip it when the change has no UI, no mockup, and no screenshot. Say that in the pull request.
 
 The product's motion tokens and interaction spec win when a skill disagrees. In a private repo, that spec is the Emil Kowalski skills in `.cursor/skills/` until the product defines its own tokens. Apply the product value. List each conflict in the pull request.
 
@@ -18,10 +18,11 @@ sequenceDiagram
   Agent->>Agent: mobile-native
   Agent->>Agent: review-animations
   Agent->>Agent: emil-design-eng
+  Agent->>Agent: visual inspection gate
   Agent->>Agent: ship-pr-evidence
 ```
 
-Verify the module, then polish, then ship. Apply each skill's fixes before the next skill starts.
+Verify the module, then polish, then inspect every output image, then ship. Apply each skill's fixes before the next skill starts.
 
 | Order | Skill | Job |
 | --- | --- | --- |
@@ -39,12 +40,21 @@ Never verify a UI using only short, naive happy-path fixture data. Before callin
 
 | Check | Do this |
 | --- | --- |
-| Long names, double surnames, and long localized strings | Verify symmetrical wrapping, truncation, and overflow across columns, cards, headers, and pills. |
+| Long names, double surnames, and long localized strings | Require zero mid-word breaks. Never split a word across lines, for example `petre-cere`. Verify wrapping and truncation for long names, double surnames, and diacritics. Check overflow in columns, cards, headers, and pills. |
+| Text-over-art legibility | Verify that artwork never obscures or collides with text. Enforce a translucent background wash or an explicit safe zone around typography. |
 | Large lists and datasets | Verify pagination, scroll containers, sticky footers and headers, and zero broken infinite scroll or clipped CTAs. |
 | Narrow mobile and desktop viewports | Verify `375×812` and `390×844`, and desktop `1280×800`. |
 | Boundary states | Verify empty, single-item, and max-length states. |
 
-`break-ui` still runs its worst-case catalog. Call the UI verified only after these four checks pass.
+`break-ui` still runs its worst-case catalog. Call the UI verified only after these six checks pass.
+
+## Pre-delivery Visual Inspection Gate
+
+This gate covers a visual proposal, a mockup, a pull request screenshot, and final UI code.
+
+Never deliver a rendered PNG, mockup, or screenshot from a subagent or script until you inspect every output image yourself.
+
+Reject low-taste art, broken wrapping, a legibility collision, or UI noise before the user sees the image.
 
 ## Local overrides (win over upstream)
 
@@ -81,4 +91,4 @@ Never verify a UI using only short, naive happy-path fixture data. Before callin
 | One component | One duration. Exit direction matches entry. Forward is left. Back is right. |
 | Changing digits | `font-variant-numeric: tabular-nums`. |
 
-Done when the five skills have run in this order, the adversarial UI stress-test has passed, these overrides have won over `review-animations`, and every remaining conflict is in the pull request. A change with no UI skips this skill and says so.
+Done when the five skills have run in this order, the adversarial UI stress-test has passed, the visual inspection gate has passed, these overrides have won over `review-animations`, and every remaining conflict is in the pull request. A change with no UI, no mockup, and no screenshot skips this skill and says so.

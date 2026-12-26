@@ -9,3 +9,25 @@ Build UI with shadcn `base-nova` on `@base-ui/react`, Tailwind v4, and Lucide ic
 Internal apps use the shared design system. External products keep the design system in their own repo.
 
 In a private repo, UI and motion follow the Emil Kowalski skills in `cortex` `.cursor/skills/`. The variant picker is `ui-variants`. Those skills, and the product's own motion tokens, win over `verify-polish` when they conflict.
+
+## Artwork discipline
+
+Never hand-code an organic, painterly, watercolor, embossed, tactile, or figurative SVG illustration. This ban covers florals, animals, bows, ribbons, wax seals, balloons, and party art.
+
+Use generated raster or editorial artwork for a painterly or tactile asset.
+
+Use fine-line ink tracing only for a crisp line-art illustration.
+
+Follow `editorial-illustrations` for the two asset routes, taste guardrails, and contact-sheet visual QA.
+
+## Editorial taste and zero UI noise
+
+Default to an opinionated, high-end editorial direction.
+
+Reject generic clip-art and Canva-level tropes.
+
+Never add a redundant status badge, for example `Există`.
+
+Never add an unexplained internal metadata pill, for example `Mișcare recomandată: Editorial`.
+
+Highlight only a user-relevant distinction. Keep that highlight consistent with the design system.
