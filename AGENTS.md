@@ -4,6 +4,10 @@ Use the provider, library, or standard practice first. See `.cursor/rules/provid
 
 Design and diffs follow `codebase-design`.
 
+Read `docs/linear.md` before you create Linear objects or write planning docs.
+
+Write specs, grill notes, and design docs only as Linear Documents in team Rtcs-dev (`RTC`). Keep those docs out of Canvas Pages, chat markdown, repo files, and pull requests.
+
 # Registry items
 
 A registry item is one folder, `apps/web/registry/<name>/`.
