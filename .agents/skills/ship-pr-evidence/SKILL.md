@@ -5,7 +5,9 @@ description: Gate 4 pull request contract. Use when opening or updating a pull r
 
 # Gate 4 pull request
 
-A pull request contains executable code. Code ADRs go in `docs/decisions/` in that repo. Specs stay in the Linear document.
+A pull request contains executable code. Code ADRs go in `docs/decisions/` in that repo. Specs stay in the Linear Document.
+
+Keep specs, grill notes, and design docs out of Canvas Pages and out of standalone repo markdown.
 
 Load `docs/factory-brain.md` first (`factory-brain`). Run `verify-polish` before this skill when the change has UI.
 

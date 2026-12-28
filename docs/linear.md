@@ -2,13 +2,15 @@
 
 How the Rtcs-dev workspace tracks work. Product decisions stay in Linear.
 
+Sync copies this file into each repo listed in `repos.json`. It does not copy this file into every org repo.
+
 ## Team
 
 The workspace uses one team, Rtcs-dev. The team key is RTC. The EFM team is unused.
 
 ## Products
 
-Products use the workspace Product label group. The group is single select. The labels are Cortex, Blog, Template, Tudor Center, Padogrup, Sourcelock, and e-vite.
+Products use the workspace Product label group. The group is single select. The labels are Cortex, Blog, Template, Tudor Center, Padogrup, Sourcelock, e-vite, and Carte.
 
 A product is a label. Every issue gets one Product label. Every project gets one Product label. Match the labels to `linear_label` in `products.yaml`.
 
@@ -50,6 +52,6 @@ The design doc follows C4 from the big picture down. Write and approve it with `
 
 1. Overview. System context, containers, a table of deployables touched, and flows between deployables. Flows are Mermaid diagrams, not prose.
 2. Prototype. Skip this section when the feature has no UI question. Use `ui-variants`.
-3. One section per deployable. Components, call stacks, data, and the verification tier from `verify-module-fsm`.
+3. One section per deployable. Components, call stacks, data, and, in an Effect or modulith repo, the verification tier from `verify-module-fsm`.
 4. Non-functional requirements and monitoring. Latency, Cloudflare limits, security, and cost. Logs, metrics, health checks, and alerts.
 5. Build contract. Acceptance criteria, test commands, affected surface, assumptions, and open questions. See `spec-c4`.

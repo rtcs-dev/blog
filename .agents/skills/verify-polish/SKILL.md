@@ -5,7 +5,7 @@ description: Polish step in the verify phase, before ship. Use when a change has
 
 # Polish
 
-Run this after `verify-module-fsm` and before `ship-pr-evidence`. Skip it when the change has no UI, no mockup, and no screenshot. Say that in the pull request.
+In an Effect or modulith repo, run this after `verify-module-fsm`. In every repo, run this before `ship-pr-evidence`. Skip it when the change has no UI, no mockup, and no screenshot. Say that in the pull request.
 
 The product's motion tokens and interaction spec win when a skill disagrees. In a private repo, that spec is the Emil Kowalski skills in `.cursor/skills/` until the product defines its own tokens. Apply the product value. List each conflict in the pull request.
 
@@ -56,6 +56,10 @@ Never deliver a rendered PNG, mockup, or screenshot from a subagent or script un
 
 Reject low-taste art, broken wrapping, a legibility collision, or UI noise before the user sees the image.
 
+On a framed illustration, card, or pill, inspect a zoomed crop. Confirm the subject stays inside the frame and sits on center. Reject a clipped subject or an off-center subject.
+
+When you remove a cluttered badge, pill, or label, delete that element. Leave the space empty. Do not put another label in its place.
+
 ## Local overrides (win over upstream)
 
 `review-animations` is the only animation skill. These rules win over that skill.
@@ -90,5 +94,6 @@ Reject low-taste art, broken wrapping, a legibility collision, or UI noise befor
 | Reduced motion | Decorative motion is off. A loop pauses on a hero frame (`animation-delay: -0.4s`). `scroll-behavior: smooth` only under `prefers-reduced-motion: no-preference`. |
 | One component | One duration. Exit direction matches entry. Forward is left. Back is right. |
 | Changing digits | `font-variant-numeric: tabular-nums`. |
+| Dates and times in editorial serif type | `font-variant-numeric: lining-nums tabular-nums`. |
 
 Done when the five skills have run in this order, the adversarial UI stress-test has passed, the visual inspection gate has passed, these overrides have won over `review-animations`, and every remaining conflict is in the pull request. A change with no UI, no mockup, and no screenshot skips this skill and says so.

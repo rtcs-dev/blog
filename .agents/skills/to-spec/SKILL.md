@@ -6,6 +6,16 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
+## RTCS override
+
+In an RTCS repo, this override wins over the rest of this skill.
+
+Publish the Product spec as a Linear Document. Attach that document to the Project in team Rtcs-dev (`RTC`).
+
+Keep the spec out of an issue tracker issue, a Canvas Page, chat markdown, a repo file, and a pull request.
+
+Leave the `ready-for-agent` label unused.
+
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
@@ -16,7 +26,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below. In an RTCS repo, publish that spec as a Linear Document attached to the Project in team Rtcs-dev (`RTC`). Do not publish it to an issue tracker. Do not apply `ready-for-agent`. In any other repo, publish it to the project issue tracker and apply the `ready-for-agent` triage label.
 
 <spec-template>
 

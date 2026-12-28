@@ -18,7 +18,7 @@ Write planning docs in English ASD-STE100 prose. Flows are Mermaid diagrams, not
 1. Grill. Write grill notes in a Linear Document. Use `grilling`. Write them without a saved template.
 2. Product spec. Write domain concepts and ubiquitous language in a Linear Document. Use `to-spec`. Write it without a saved template.
 3. Design doc. Create one Linear Document from the Design doc template. The template name is Design doc. The template id is `3895fa01-5b89-4c22-bd0b-91f39a55e488`. Include the prototype, the C4 spec, and the Build contract. See `spec-c4`.
-4. Build. Verify with `verify-module-fsm`. Polish with `verify-polish` before ship. The pull request body carries the acceptance criteria. Bugbot reviews the diff. See `ship-pr-evidence`.
+4. Build. In an Effect or modulith repo, verify with `verify-module-fsm`. Polish with `verify-polish` before ship. The pull request body carries the acceptance criteria. Bugbot reviews the diff. See `ship-pr-evidence`.
 
 ## Approval
 
