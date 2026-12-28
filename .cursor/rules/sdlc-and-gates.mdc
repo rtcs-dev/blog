@@ -15,7 +15,7 @@ Write specs, grill notes, and design docs only as Linear Documents in team Rtcs-
 2. Gate 1 Grill. Write grill notes in a Linear Document. Use `grilling`.
 3. Gate 2 Product spec. Write domain concepts and ubiquitous language in a Linear Document. Use `to-spec`.
 4. Gate 3 Design doc. Create one Linear Document from the Design doc template. The template name is Design doc. The template id is `3895fa01-5b89-4c22-bd0b-91f39a55e488`. Include the prototype and the C4 spec. Approve each section. Include the Build contract from `spec-c4`.
-5. Gate 4 Build. Verify with `verify-module-fsm`. Polish with `verify-polish` before ship. The pull request body carries the acceptance criteria checklist. Bugbot reviews the diff. Answer every finding. Use at most two fix cycles. Then report findings still open (`ship-pr-evidence`).
+5. Gate 4 Build. In an Effect or modulith repo, verify with `verify-module-fsm`. Polish with `verify-polish` before ship. The pull request body carries the acceptance criteria checklist. Bugbot reviews the diff. Answer every finding. Use at most two fix cycles. Then report findings still open (`ship-pr-evidence`).
 
 Write planning docs in English ASD-STE100 prose. Flows are Mermaid diagrams. Validate every diagram with `@mermaid-js/mermaid-cli@9.4.0`. Do not use `C4Context` or `C4Container`.
 
