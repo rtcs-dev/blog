@@ -35,7 +35,7 @@ const sections = [
   {
     id: "notes",
     title: "Notes",
-    body: "GitHub keeps its own pill. The star count is whatever you pass in.",
+    body: "GitHub keeps its own pill. A number becomes a compact count, such as 4.6k.",
   },
   {
     id: "studio",

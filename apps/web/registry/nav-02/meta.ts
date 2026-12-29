@@ -74,7 +74,15 @@ export const props: RegistryPropRow[] = [
     name: "stars",
     type: "number | string",
     defaultValue: "—",
-    description: "The star count shown beside the GitHub mark.",
+    description:
+      "The star count beside the GitHub mark. A number uses compact form, so 4600 shows as 4.6k.",
+  },
+  {
+    component: "NavGithub",
+    name: "label",
+    type: "string",
+    defaultValue: "—",
+    description: "A preformatted star label. When set, it replaces the compact count.",
   },
   {
     component: "NavCta",

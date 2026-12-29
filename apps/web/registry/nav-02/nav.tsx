@@ -41,7 +41,13 @@ function useNav() {
 
 function formatStarCount(stars: number | string) {
   if (typeof stars === "string") return stars;
-  return new Intl.NumberFormat("en-US").format(stars);
+  return new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    compactDisplay: "short",
+    maximumFractionDigits: 1,
+  })
+    .format(stars)
+    .replace(/[KMBT]$/, (unit) => unit.toLowerCase());
 }
 
 function GithubMark({ className, ...props }: ComponentProps<"svg">) {
@@ -305,7 +311,7 @@ function NavLink({
           {
             "data-slot": "nav-link",
             className: cn(
-              "block truncate rounded-full px-2 py-1.5 text-[15px] whitespace-nowrap text-[var(--nav-fg-muted)] transition-colors duration-150 ease-out outline-none hover:text-[var(--nav-fg)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-[current=page]:bg-[var(--nav-pill)] aria-[current=page]:font-semibold aria-[current=page]:text-[var(--nav-fg)] dark:aria-[current=page]:bg-transparent dark:aria-[current=page]:font-medium group-data-[placement=mobile]/links:px-3 group-data-[placement=mobile]/links:py-2 group-data-[placement=mobile]/links:text-base",
+              "block truncate rounded-full px-2 py-1.5 text-[15px] whitespace-nowrap text-[var(--nav-fg-muted)] transition-colors duration-150 ease-out outline-none hover:text-[var(--nav-fg)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-[current=page]:bg-[var(--nav-pill)] aria-[current=page]:text-[var(--nav-fg)] dark:aria-[current=page]:bg-transparent group-data-[placement=mobile]/links:px-3 group-data-[placement=mobile]/links:py-2 group-data-[placement=mobile]/links:text-base",
               className,
             ),
             onClick: () => {
@@ -321,6 +327,7 @@ function NavLink({
 
 function NavGithubLink({
   stars,
+  label,
   className,
   render,
   children,
@@ -329,11 +336,12 @@ function NavGithubLink({
 }: useRender.ComponentProps<"a"> &
   ComponentProps<"a"> & {
     stars: number | string;
+    label?: string | undefined;
     placement: "desktop" | "mobile";
   }) {
   const { setOpen } = useNav();
-  const starLabel = formatStarCount(stars);
-  const label = children ?? (
+  const starLabel = label ?? formatStarCount(stars);
+  const content = children ?? (
     <>
       <GithubMark />
       <span className="tabular-nums">{starLabel}</span>
@@ -357,7 +365,7 @@ function NavGithubLink({
         onClick: () => {
           setOpen(false);
         },
-        children: label,
+        children: content,
       } as ComponentProps<"a">,
       props,
     ),
@@ -366,6 +374,7 @@ function NavGithubLink({
 
 function NavGithub({
   stars,
+  label,
   className,
   render,
   children,
@@ -373,6 +382,7 @@ function NavGithub({
 }: useRender.ComponentProps<"a"> &
   ComponentProps<"a"> & {
     stars: number | string;
+    label?: string | undefined;
   }) {
   const { open, panelNode } = useNav();
 
@@ -380,6 +390,7 @@ function NavGithub({
     <>
       <NavGithubLink
         stars={stars}
+        label={label}
         className={className}
         render={render}
         placement="desktop"
@@ -391,6 +402,7 @@ function NavGithub({
         ? createPortal(
             <NavGithubLink
               stars={stars}
+              label={label}
               className={className}
               render={render}
               placement="mobile"
