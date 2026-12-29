@@ -10,8 +10,12 @@ From `apps/web`, `deploy` is `pnpm run build && cf deploy --prebuilt --mode prod
 
 ## Tests
 
-From the repo root, `pnpm test` exited 0 (5 files, 41 tests). `pnpm build` exited 0: `astro check` reported 0 errors, and `cf build` built 17 pages. The repo has no lint script.
+From the repo root, `pnpm test` exited 0 (5 files, 41 tests). `pnpm build` exited 0: `astro check` reported 0 errors, and `cf build` built 18 pages. The repo has no lint script.
 
 ## Review
 
 ## Conventions
+
+`rtcs-blog` has workers.dev and preview URLs disabled, so a successful preview deploy reports no public Preview URL.
+
+A registry hook needs a `@/hooks/` path in `apps/web/tsconfig.json` so the preview can resolve it from the item folder.
