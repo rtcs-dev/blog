@@ -4,6 +4,7 @@
     "jsxImportSource": "react",
     "paths": {
       "@/hooks/use-scroll-shrink": ["./registry/nav-01/use-scroll-shrink.ts"],
+      "@/hooks/use-nav-scrolled": ["./registry/nav-02/use-nav-scrolled.ts"],
       "@/*": ["./src/*"]
     }
   },

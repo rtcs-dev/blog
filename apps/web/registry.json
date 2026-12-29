@@ -23,6 +23,24 @@
       ]
     },
     {
+      "name": "nav-02",
+      "title": "Nav 02",
+      "description": "A floating pill bar with text links, a GitHub star count, and a high-contrast action. On a small screen the links fold into a menu.",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/nav-02/nav.tsx",
+          "type": "registry:ui",
+          "target": "@ui/nav-02/nav.tsx"
+        },
+        {
+          "path": "registry/nav-02/use-nav-scrolled.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-nav-scrolled.ts"
+        }
+      ]
+    },
+    {
       "name": "chunk",
       "title": "Chunk",
       "description": "Splits an array into multiple arrays, each containing a maximum of 'chunkSize' elements.",
