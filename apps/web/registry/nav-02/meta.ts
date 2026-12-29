@@ -29,7 +29,7 @@ export const props: RegistryPropRow[] = [
     type: "string",
     defaultValue: "—",
     description:
-      "Classes on the header. Use this for fixed, sticky, or absolute. Any other header prop is passed through too.",
+      "Classes on the header. Use this for fixed, sticky, or absolute, or to override --nav-surface, --nav-pill, --nav-fg-muted, --nav-fg, --nav-cta-bg, and --nav-cta-fg. Any other header prop is passed through too.",
   },
   {
     component: "NavBrand",

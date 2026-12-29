@@ -131,7 +131,7 @@ function Nav({
         data-state={open ? "open" : "closed"}
         data-scrolled={scrolled ? "true" : "false"}
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-30 w-full px-3 pt-3",
+          "pointer-events-none fixed inset-x-0 top-0 z-30 w-full px-3 pt-3 [--nav-border:#E5E5E5] [--nav-cta-bg:#171717] [--nav-cta-fg:#FAFAFA] [--nav-fg:#111111] [--nav-fg-muted:#6B6B6B] [--nav-pill:#E4E4E4] [--nav-surface:#F2F2F2] dark:[--nav-border:#2E2E2E] dark:[--nav-cta-bg:#EDEDED] dark:[--nav-cta-fg:#111111] dark:[--nav-fg:#FFFFFF] dark:[--nav-fg-muted:#BBBBBB] dark:[--nav-pill:#323232] dark:[--nav-surface:#222222]",
           className,
         )}
       >
@@ -143,8 +143,8 @@ function Nav({
           <div
             data-slot="nav-surface"
             className={cn(
-              "rounded-full border border-border bg-card/80 shadow-[inset_0_1px_0_0_hsl(var(--foreground)/0.12)] backdrop-blur-xl transition-[box-shadow,background-color] duration-200 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none",
-              scrolled && "bg-card/90 shadow-lg shadow-foreground/5",
+              "rounded-full border border-[var(--nav-border)] bg-[var(--nav-surface)] shadow-[inset_0_1px_0_0_rgb(255_255_255_/_0.08)] backdrop-blur-xl transition-[box-shadow,background-color] duration-200 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none",
+              scrolled && "shadow-lg shadow-black/10",
             )}
           >
             <div className="relative flex items-center gap-2 px-2 py-1.5 @3xl:gap-3 @3xl:px-3">
@@ -183,7 +183,7 @@ function NavTitle({ className, ...props }: ComponentProps<"span">) {
     <span
       data-slot="nav-title"
       className={cn(
-        "truncate text-sm font-semibold leading-none tracking-tight text-foreground",
+        "truncate text-[15px] font-semibold leading-none tracking-tight text-[var(--nav-fg)]",
         className,
       )}
       {...props}
@@ -204,7 +204,7 @@ function NavMenu({ className, onClick, ...props }: ComponentProps<"button">) {
       {...props}
       ref={menuButtonRef}
       className={cn(
-        "relative order-5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @3xl:hidden",
+        "relative order-5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--nav-fg)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @3xl:hidden",
         className,
       )}
       onClick={(event) => {
@@ -271,7 +271,7 @@ function NavLinks({ className, children, ...props }: ComponentProps<"ul">) {
         ref={setPanelNode}
         data-slot="nav-panel"
         className={cn(
-          "absolute inset-x-0 top-[calc(100%+0.5rem)] z-10 max-h-[min(24rem,calc(100dvh-6rem))] origin-top overflow-y-auto rounded-3xl border border-border bg-card p-3 shadow-lg shadow-foreground/5 @3xl:hidden",
+          "absolute inset-x-0 top-[calc(100%+0.5rem)] z-10 max-h-[min(24rem,calc(100dvh-6rem))] origin-top overflow-y-auto rounded-3xl border border-[var(--nav-border)] bg-[var(--nav-surface)] p-3 shadow-lg shadow-black/10 @3xl:hidden",
           open
             ? "flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-150"
             : "hidden",
@@ -305,7 +305,7 @@ function NavLink({
           {
             "data-slot": "nav-link",
             className: cn(
-              "block truncate rounded-full px-2 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground dark:aria-[current=page]:bg-transparent dark:aria-[current=page]:font-medium group-data-[placement=mobile]/links:px-3 group-data-[placement=mobile]/links:py-2 group-data-[placement=mobile]/links:text-base",
+              "block truncate rounded-full px-2 py-1.5 text-[15px] whitespace-nowrap text-[var(--nav-fg-muted)] transition-colors duration-150 ease-out outline-none hover:text-[var(--nav-fg)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-[current=page]:bg-[var(--nav-pill)] aria-[current=page]:font-semibold aria-[current=page]:text-[var(--nav-fg)] dark:aria-[current=page]:bg-transparent dark:aria-[current=page]:font-medium group-data-[placement=mobile]/links:px-3 group-data-[placement=mobile]/links:py-2 group-data-[placement=mobile]/links:text-base",
               className,
             ),
             onClick: () => {
@@ -349,7 +349,7 @@ function NavGithubLink({
         "data-placement": placement,
         "aria-label": `GitHub, ${starLabel} stars`,
         className: cn(
-          "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 text-sm font-medium whitespace-nowrap text-foreground outline-none transition-colors duration-150 ease-out hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-4",
+          "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--nav-pill)] px-3 text-[15px] font-medium whitespace-nowrap text-[var(--nav-fg)] outline-none transition-colors duration-150 ease-out hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-4",
           placement === "desktop" && "order-3 hidden @3xl:inline-flex",
           placement === "mobile" && "w-full justify-center @3xl:hidden",
           className,
@@ -424,7 +424,7 @@ function NavCta({
       {
         "data-slot": "nav-cta",
         className: cn(
-          "order-4 ml-auto inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-3 text-sm font-medium whitespace-nowrap text-background outline-none transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 @3xl:ml-0 [&_svg]:size-4",
+          "order-4 ml-auto inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--nav-cta-bg)] px-3 text-[15px] font-medium whitespace-nowrap text-[var(--nav-cta-fg)] outline-none transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 @3xl:ml-0 [&_svg]:size-4",
           className,
         ),
         onClick: () => {
