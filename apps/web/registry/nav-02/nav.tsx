@@ -305,7 +305,7 @@ function NavLink({
           {
             "data-slot": "nav-link",
             className: cn(
-              "block truncate rounded-full px-2 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-[current=page]:font-medium aria-[current=page]:text-foreground group-data-[placement=mobile]/links:px-3 group-data-[placement=mobile]/links:py-2 group-data-[placement=mobile]/links:text-base",
+              "block truncate rounded-full px-2 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground dark:aria-[current=page]:bg-transparent dark:aria-[current=page]:font-medium group-data-[placement=mobile]/links:px-3 group-data-[placement=mobile]/links:py-2 group-data-[placement=mobile]/links:text-base",
               className,
             ),
             onClick: () => {
