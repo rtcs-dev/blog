@@ -82,7 +82,8 @@ export const props: RegistryPropRow[] = [
     name: "label",
     type: "string",
     defaultValue: "—",
-    description: "A preformatted star label. When set, it replaces the compact count.",
+    description:
+      "A preformatted star label. When set, it replaces the compact count.",
   },
   {
     component: "NavCta",
